@@ -4,46 +4,216 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitri Helviana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f5eeed;
-            color: #3b1822;
             margin: 0;
+            font-family: "Fredoka", Arial, sans-serif;
+            color: #4a2230;
             line-height: 1.7;
+            background: linear-gradient(180deg, #ffe3ea 0%, #fff3f0 40%, #f3e6f7 100%);
+            background-attachment: fixed;
         }
+
         .kotak {
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto;
-            padding: 24px 16px;
+            padding: 0 16px 40px;
         }
+
+        /* ===== HERO ===== */
         header {
             text-align: center;
+            padding: 40px 0 24px;
         }
-        header img {
-            width: 220px;
-            height: 280px;
+        .foto-bingkai {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(135deg, #ff9eb5, #c9a3e8, #ffc7a8);
+            box-shadow: 0 10px 30px rgba(201, 100, 130, 0.35);
+            animation: melayang 4s ease-in-out infinite;
+        }
+        .foto-bingkai img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border-radius: 110px 110px 16px 16px;
+            object-position: 50% 20%;
+            border-radius: 50%;
             border: 5px solid white;
+            display: block;
+        }
+        .salam {
+            font-family: "Pacifico", cursive;
+            color: #d6537a;
+            font-size: 1.3rem;
+            margin: 0;
         }
         h1 {
-            color: #7a2e3b;
-            font-size: 1.6rem;
+            font-size: 1.45rem;
+            line-height: 1.35;
+            margin: 8px 0 12px;
+            color: #8c2a4b;
+            text-wrap: balance;
         }
-        h2 {
-            color: #7a2e3b;
-            margin-top: 32px;
+        .lencana {
+            display: inline-block;
+            background: white;
+            border: 2px dashed #ff9eb5;
+            border-radius: 999px;
+            padding: 4px 16px;
+            font-size: 0.95rem;
+            color: #8c2a4b;
         }
+
+        /* ===== KARTU ===== */
+        .kartu {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-top: 22px;
+            box-shadow: 0 8px 24px rgba(214, 83, 122, 0.12);
+            animation: muncul 0.7s ease both;
+        }
+        .kartu h2 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+            color: #d6537a;
+        }
+        .kartu p { margin: 0 0 12px; }
+        .kartu p:last-child { margin-bottom: 0; }
+
+        /* ===== TIMELINE ===== */
+        .alur {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .alur li {
+            position: relative;
+            padding: 0 0 18px 34px;
+        }
+        .alur li:last-child { padding-bottom: 0; }
+        .alur li::before {
+            content: "♥";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #ff6f98;
+            font-size: 1.2rem;
+        }
+        .alur li::after {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 28px;
+            bottom: 2px;
+            width: 2px;
+            background: #ffd0dc;
+        }
+        .alur li:last-child::after { display: none; }
+        .alur b { color: #8c2a4b; }
+
+        /* ===== TOMBOL SEMANGAT ===== */
+        .semangat {
+            text-align: center;
+            background: linear-gradient(135deg, #ffd6e1, #e9d4f7);
+        }
+        .tombol {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            color: white;
+            background: #d6537a;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 26px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(214, 83, 122, 0.35);
+            transition: transform 0.15s;
+        }
+        .tombol:hover { transform: scale(1.06); }
+        .tombol:active { transform: scale(0.96); }
+        #pesan {
+            min-height: 3.4em;
+            margin: 16px 0 0;
+            font-size: 1.1rem;
+            color: #8c2a4b;
+            font-weight: 500;
+        }
+
+        /* ===== 4 POIN ===== */
+        .poin {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: nomor;
+        }
+        .poin li {
+            counter-increment: nomor;
+            border-radius: 22px;
+            padding: 16px 14px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+        .poin li:hover { transform: translateY(-4px) rotate(-1deg); }
+        .poin li::before {
+            content: counter(nomor);
+            display: block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            background: white;
+            color: #d6537a;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .poin li:nth-child(1) { background: #ffd6e1; }
+        .poin li:nth-child(2) { background: #e9d4f7; }
+        .poin li:nth-child(3) { background: #ffe5cf; }
+        .poin li:nth-child(4) { background: #d3f0e4; }
+
+        /* ===== KUTIPAN ===== */
         .kutipan {
-            border-left: 4px solid #7a2e3b;
-            padding-left: 12px;
-            font-style: italic;
+            font-family: "Pacifico", cursive;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            text-align: center;
+            color: #8c2a4b;
         }
+
         footer {
             text-align: center;
-            margin-top: 40px;
-            font-size: 0.9rem;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            color: #8c2a4b;
+        }
+
+        /* ===== ANIMASI ===== */
+        @keyframes melayang {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes muncul {
+            from { transform: translateY(18px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .foto-bingkai, .kartu { animation: none; }
+        }
+        @media (max-width: 380px) {
+            .poin { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -51,46 +221,90 @@
 <div class="kotak">
 
     <header>
-        <img src="foto-fitri.jpg" alt="Foto Fitri Helviana">
+        <div class="foto-bingkai">
+            <img src="foto-fitri.jpg" alt="Foto Fitri Helviana">
+        </div>
+        <p class="salam">Hai, aku Fitri ✨</p>
         <h1>NIKMATI, JALANI, SYUKURI, IKHLAS, APAPUN ITU NIATIN SEMUANYA KARENA ALLAH</h1>
-        <p>Fitri Helviana | Mahasiswa D3 Akuntansi</p>
+        <span class="lencana">🎀 Fitri Helviana | Mahasiswa D3 Akuntansi</span>
     </header>
 
-    <h2>Tentang Saya</h2>
-    <p>Hai, kenalin, nama saya Fitri. Saya sudah lumayan lama memendam keinginan untuk bercerita, dan sekarang saya mulai berani mengeluarkan isi pikiran saya lewat jurnal ini.</p>
-    <p>Sebenarnya saya masih tidak percaya bisa masuk jurusan ini. Saya belum pernah belajar komputer sama sekali, dan jurusan ini tidak ada di daftar pilihan saya. Waktu sekolah saya keukeuh tidak mau jurusan hitung-hitungan, tapi sekarang saya malah masuk akuntansi. Dulu saya ingin sekali masuk kesehatan karena saya orangnya aktif, suka ngobrol, dan ingin terjun langsung ke lapangan.</p>
+    <div class="kartu">
+        <h2>🌸 Tentang Aku</h2>
+        <p>Hai, kenalin, nama aku Fitri. Aku sudah lumayan lama memendam keinginan untuk bercerita, dan sekarang aku mulai berani mengeluarkan isi pikiranku lewat jurnal ini.</p>
+        <p>Sebenarnya aku masih tidak percaya bisa masuk jurusan ini. Aku belum pernah belajar komputer sama sekali, dan jurusan ini tidak ada di daftar pilihanku. Waktu sekolah aku keukeuh tidak mau jurusan hitung-hitungan, tapi sekarang aku malah masuk akuntansi!</p>
+        <p>Dulu aku ingin sekali masuk kesehatan, karena aku orangnya aktif, suka ngobrol, dan ingin terjun langsung ke lapangan. Apalagi kalau ketemu anak-anak kecil, ngobrolnya nggak ada jeda 😆</p>
+    </div>
 
-    <h2>Perjalanan Saya</h2>
-    <ul>
-        <li>Diterima di IKES Immanuel Bandung prodi Kesmas, tapi kabar kelanjutannya menggantung sekitar 4 bulan.</li>
-        <li>Wawancara di dua kampus bersamaan. Di kampus MU saya langsung diterima di prodi Akuntansi.</li>
-        <li>Saat sedang sedih, kabar diterima itu terasa seperti obat. Satu pintu tertutup, pintu lain terbuka.</li>
-        <li>Awal KPAM berangkat jam 04.30 WIB tapi tetap semangat karena bertemu banyak relasi baru.</li>
-    </ul>
+    <div class="kartu">
+        <h2>🛤️ Perjalananku</h2>
+        <ul class="alur">
+            <li><b>Diterima di IKES Immanuel Bandung</b><br>Prodi Kesmas, tapi kabar kelanjutannya menggantung sekitar 4 bulan.</li>
+            <li><b>Wawancara di dua kampus</b><br>Di kampus MU aku langsung diterima di prodi Akuntansi. Awalnya cuma iseng daftar.</li>
+            <li><b>Satu pintu tertutup, pintu lain terbuka</b><br>Saat lagi sedih, kabar diterima itu terasa seperti obat.</li>
+            <li><b>KPAM, berangkat jam 04.30 WIB</b><br>Tetap semangat karena bertemu banyak teman baru.</li>
+        </ul>
+    </div>
 
-    <h2>Pelajaran dari Kesalahan Sendiri</h2>
-    <p>Kakak saya bilang saya kurang literasi, dan dia benar. Saya asal daftar kampus tanpa mencari tahu informasinya dulu, padahal teman dan tetangga sudah memberi tahu. Pelajarannya: cari tahu dulu sebelum memutuskan. Tapi karena sudah terlanjur, sekarang tugas saya adalah menjalani dan menikmati prosesnya.</p>
+    <div class="kartu">
+        <h2>📝 Pelajaran dari Kesalahanku</h2>
+        <p>Kakakku bilang aku kurang literasi, dan dia benar. Aku asal daftar kampus tanpa mencari tahu informasinya dulu, padahal teman dan tetangga sudah memberi tahu.</p>
+        <p>Pelajarannya: cari tahu dulu sebelum memutuskan. Tapi karena sudah terlanjur, sekarang tugasku adalah menjalani dan menikmati prosesnya.</p>
+    </div>
 
-    <h2>Pesan untuk Diri Sendiri</h2>
-    <p>Pemateri di hari terakhir KPAM berkata: tidak ada yang kebetulan di dunia ini. Hadir di kampus ini pasti bagian dari rencana Allah yang terbaik.</p>
-    <p>Stop berpikir negatif bahwa kamu tidak bisa. Semua orang masih belajar, hanya prosesnya berbeda-beda. Di dunia ini tidak ada yang tidak mungkin selama kita mau berusaha.</p>
-    <p class="kutipan">Man jadda wajada: barang siapa bersungguh-sungguh, ia akan mendapatkan hasilnya.</p>
-    <p>Terima kasih untuk kamu yang sudah berani membuat jurnal ini. Dirimu yang sekarang jauh lebih baik dari yang sebelumnya, dan kamu sudah mulai masuk tahap ikhlas menerima. Semua ini adalah amanah yang Allah titipkan, jadi jaga dengan baik. Bismillah, kamu pasti bisa, dan suatu saat nanti kamu akan sukses.</p>
+    <div class="kartu">
+        <h2>💌 Pesan untuk Diri Sendiri</h2>
+        <p>Kata pemateri di hari terakhir KPAM: tidak ada yang kebetulan di dunia ini. Hadir di kampus ini pasti bagian dari rencana Allah yang terbaik.</p>
+        <p>Stop berpikir negatif bahwa kamu tidak bisa. Semua orang masih belajar, hanya prosesnya berbeda-beda. Di dunia ini tidak ada yang tidak mungkin selama kita mau berusaha.</p>
+        <p>Terima kasih ya, kamu sudah berani membuat jurnal ini. Dirimu yang sekarang jauh lebih baik dari yang sebelumnya, dan kamu sudah mulai masuk tahap ikhlas menerima. Semua ini adalah amanah yang Allah titipkan, jadi jaga dengan baik. Bismillah, kamu pasti bisa!</p>
+    </div>
 
-    <h2>4 Poin yang Harus Dijalani</h2>
-    <ol>
-        <li>Kemenangan suka dengan persiapan</li>
-        <li>Latihan membuat sempurna (jangan pernah merasa gagal)</li>
-        <li>Imajinasi itu besar untuk ke depan</li>
-        <li>Inovasi lebih baik daripada memperbaiki</li>
-    </ol>
+    <div class="kartu semangat">
+        <h2>💖 Butuh Semangat?</h2>
+        <button class="tombol" id="tombolSemangat" type="button">Tekan aku ✨</button>
+        <p id="pesan">Tekan tombolnya ya!</p>
+    </div>
 
-    <p class="kutipan">Kita tidak selalu bisa memilih dari mana kita mulai, tetapi kita selalu punya pilihan bagaimana kita bertumbuh. Keterbatasan bukan menjadi batas untuk diri kita.</p>
+    <div class="kartu">
+        <h2>🌟 4 Poin yang Harus Dijalani</h2>
+        <ol class="poin">
+            <li>Kemenangan suka dengan persiapan</li>
+            <li>Latihan membuat sempurna (jangan pernah merasa gagal)</li>
+            <li>Imajinasi itu besar untuk ke depan</li>
+            <li>Inovasi lebih baik daripada memperbaiki</li>
+        </ol>
+    </div>
+
+    <div class="kartu">
+        <p class="kutipan">Man jadda wajada: barang siapa bersungguh-sungguh, ia akan mendapatkan hasilnya.</p>
+    </div>
+
+    <div class="kartu">
+        <p class="kutipan">Kita tidak selalu bisa memilih dari mana kita mulai, tetapi kita selalu punya pilihan bagaimana kita bertumbuh. Keterbatasan bukan menjadi batas untuk diri kita.</p>
+    </div>
 
     <footer>
-        <p>Saya Fitri Helviana, pamit undur diri. Terima kasih untuk saya sendiri.</p>
+        <p>Aku Fitri Helviana, pamit undur diri. Terima kasih untuk diriku sendiri 🤍</p>
     </footer>
 
 </div>
+
+<script>
+    var pesanSemangat = [
+        "Kamu pasti bisa! Bismillah 💪",
+        "Tidak ada yang kebetulan di dunia ini 🌷",
+        "Setiap orang beda-beda prosesnya, dan itu tidak apa-apa 🌱",
+        "Man jadda wajada: yang bersungguh-sungguh akan berhasil ✨",
+        "Nikmati, jalani, syukuri, ikhlas 🤍",
+        "Suatu saat nanti kamu pasti sukses! 🌟",
+        "Satu pintu tertutup, pintu lain terbuka 🚪",
+        "Kemenangan suka dengan persiapan 🏆"
+    ];
+    var urutan = 0;
+    document.getElementById("tombolSemangat").addEventListener("click", function () {
+        document.getElementById("pesan").textContent = pesanSemangat[urutan];
+        urutan = (urutan + 1) % pesanSemangat.length;
+    });
+</script>
 </body>
 </html>
